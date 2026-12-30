@@ -1,0 +1,121 @@
+id,question,topic,difficulty
+1,"What is the difference between a list and a tuple in Python?",Python basics,easy
+2,"Why am I getting an IndentationError inside my if block?",Python basics,easy
+3,"How do I take two integers as input on the same line using input()?",Python basics,easy
+4,"When should I use == versus is in Python?",Python basics,medium
+5,"Why does my function return None even though I calculated the answer inside it?",Python basics,easy
+6,"How can I reverse a string using slicing?",Python basics,easy
+7,"What does the *args and **kwargs syntax do in a function definition?",Python basics,medium
+8,"Why do I get a KeyError when accessing a dictionary key that is missing?",Python basics,easy
+9,"How does list comprehension work with an if-else condition?",Python basics,medium
+10,"What is the difference between shallow copy and deep copy of a nested list?",Python basics,hard
+11,"Why does modifying a list passed into a function change the original list outside?",Python basics,medium
+12,"How do I read a CSV file line by line without using pandas?",Python basics,easy
+13,"What is the output of bool('False') and why is it True?",Python basics,easy
+14,"How do I catch both ValueError and ZeroDivisionError in a try-except block?",Python basics,easy
+15,"What is the difference between append() and extend() on a list?",Python basics,easy
+16,"Why does 0.1 + 0.2 not equal 0.3 in Python?",Python basics,medium
+17,"How do I sort a list of tuples by the second element using a lambda function?",Python basics,medium
+18,"Can a dictionary key be a list? Why or why not?",Python basics,easy
+19,"What does the 'with open(...)' statement do that a normal open() does not?",Python basics,easy
+20,"How does the range(10, 0, -2) function generate numbers?",Python basics,easy
+21,"What is a mutable default argument bug in Python functions?",Python basics,hard
+22,"How do I swap two variables without creating a temporary variable in Python?",Python basics,easy
+23,"What is the difference between break, continue, and pass inside a loop?",Python basics,easy
+24,"How do I count how many times each word appears in a sentence using a dict?",Python basics,medium
+25,"Why am I getting TypeError: 'str' object does not support item assignment?",Python basics,easy
+26,"What does enumerate() do in a for loop?",Python basics,easy
+27,"How do I remove duplicate elements from a list while preserving their order?",Python basics,medium
+28,"What is the difference between local and global scope when using the global keyword?",Python basics,medium
+29,"How do I format floating point numbers to two decimal places with f-strings?",Python basics,easy
+30,"Why does my while loop keep running forever when I check user input?",Python basics,easy
+31,"How do you use zip() to iterate over two lists at the same time?",Python basics,easy
+32,"What is the difference between sort() and sorted() on a list?",Python basics,easy
+33,"How do I check whether a file exists before opening it in Python?",Python basics,easy
+34,"Why did my recursive function raise a RecursionError after around 1000 calls?",Python basics,hard
+35,"What is the difference between / and // division operators?",Python basics,easy
+36,"How do sets handle duplicate values and why can't I index a set?",Python basics,easy
+37,"What does __init__ do inside a Python class and what is self?",Python basics,medium
+38,"How do I merge two dictionaries in Python 3.9 and above?",Python basics,medium
+39,"Why does checking 'x in my_list' get noticeably slower than 'x in my_set' for large inputs?",Python basics,hard
+40,"How do I split a sentence into words and join them back with hyphens?",Python basics,easy
+41,"Why is the time complexity of binary search O(log n)?",DSA,easy
+42,"How do I detect a cycle in a singly linked list using fast and slow pointers?",DSA,medium
+43,"What is the difference between BFS and DFS traversal on a graph?",DSA,easy
+44,"When should I use a min-heap instead of sorting the entire array?",DSA,medium
+45,"How does the sliding window technique find the longest substring without repeating characters?",DSA,medium
+46,"Why does quicksort degrade to O(n^2) in the worst case on an already sorted array?",DSA,medium
+47,"What is the difference between memoization and tabulation in dynamic programming?",DSA,medium
+48,"How do I reverse a linked list iteratively in O(1) extra space?",DSA,easy
+49,"Why do we use a stack to check for balanced parentheses?",DSA,easy
+50,"How does Dijkstra's algorithm fail when a graph contains negative edge weights?",DSA,hard
+51,"What is a hash collision and how does chaining resolve it?",DSA,medium
+52,"How do I find the lowest common ancestor of two nodes in a binary search tree?",DSA,medium
+53,"What is Kadane's algorithm for maximum subarray sum?",DSA,medium
+54,"How does merge sort guarantee O(n log n) time in all cases and why does it need O(n) space?",DSA,medium
+55,"What is the difference between a tree and a graph?",DSA,easy
+56,"How do I implement a queue using two stacks?",DSA,medium
+57,"What is topological sorting and why does it only work on a DAG?",DSA,hard
+58,"How does Union-Find (Disjoint Set Union) with path compression work?",DSA,hard
+59,"Why is inserting at the front of an array O(n) while inserting at the head of a linked list is O(1)?",DSA,easy
+60,"How do I solve the 0/1 knapsack problem using a 2D DP table?",DSA,hard
+61,"What is the two-pointer approach to check if a sorted array has a pair with a given sum?",DSA,easy
+62,"How do I find the height of a binary tree recursively?",DSA,easy
+63,"What is the difference between an adjacency matrix and an adjacency list?",DSA,easy
+64,"How does a trie make prefix search faster than a hash map?",DSA,hard
+65,"Why is amortized time complexity of appending to a dynamic array O(1)?",DSA,hard
+66,"How do I compute the next greater element for every item using a monotonic stack?",DSA,hard
+67,"What is the difference between stable and unstable sorting algorithms?",DSA,medium
+68,"How do I find the middle node of a linked list in a single pass?",DSA,easy
+69,"When does a greedy algorithm produce an optimal solution instead of needing dynamic programming?",DSA,hard
+70,"How do I rotate an array to the right by k positions in place?",DSA,medium
+71,"What are inorder, preorder, and postorder traversals of a binary tree?",DSA,easy
+72,"How do I count the number of connected components in an undirected graph?",DSA,medium
+73,"What is the recurrence relation and time complexity of Tower of Hanoi?",DSA,medium
+74,"How does Prim's algorithm differ from Kruskal's algorithm for minimum spanning tree?",DSA,medium
+75,"Why is a hash table lookup considered O(1) on average?",DSA,easy
+76,"How do I solve the coin change problem to find the minimum number of coins?",DSA,medium
+77,"How can I find the kth largest element using quickselect?",DSA,hard
+78,"What is the difference between a subarray and a subsequence of an array?",DSA,easy
+79,"How many comparisons does bubble sort perform in the worst case for n elements?",DSA,medium
+80,"How do I detect if an undirected graph is bipartite using graph coloring?",DSA,hard
+81,"A train 150 meters long passes a pole in 10 seconds. What is its speed in km/h?",Aptitude,easy
+82,"If A can finish a job in 12 days and B in 18 days, how long will they take working together?",Aptitude,easy
+83,"What is the next number in the series: 2, 6, 12, 20, 30, ...?",Aptitude,easy
+84,"A shopkeeper marks an item 40% above cost price and gives a 20% discount. What is the profit percentage?",Aptitude,medium
+85,"Two dice are thrown simultaneously. What is the probability of getting a sum of 8?",Aptitude,easy
+86,"In how many different ways can the letters of the word 'APPLE' be arranged?",Aptitude,medium
+87,"The average of 5 numbers is 24. If one number is removed, the average becomes 22. What was removed?",Aptitude,easy
+88,"A sum of money doubles itself in 8 years at simple interest. What is the annual rate of interest?",Aptitude,easy
+89,"Find the angle between the hour hand and the minute hand of a clock at 3:30.",Aptitude,medium
+90,"If the ratio of boys to girls in a class is 3:5 and there are 40 students, how many girls are there?",Aptitude,easy
+91,"A boat travels 24 km downstream in 2 hours and returns upstream in 3 hours. Find the speed of the stream.",Aptitude,medium
+92,"What is the compound interest on Rs 10,000 at 10% per annum compounded annually for 2 years?",Aptitude,easy
+93,"Pipe A fills a tank in 6 hours and Pipe B empties it in 12 hours. If both are open, how long to fill it?",Aptitude,medium
+94,"If all roses are flowers and some flowers fade quickly, does it follow that all roses fade quickly?",Aptitude,easy
+95,"A man walks 4 km north, then 3 km east. How far is he from the starting point?",Aptitude,easy
+96,"In a group of 10 people, if everyone shakes hands once with every other person, how many handshakes occur?",Aptitude,medium
+97,"What is the smallest positive integer that leaves a remainder of 1 when divided by 2, 3, 4, 5, and 6?",Aptitude,hard
+98,"If 6 workers take 10 days to build a wall, how many days will 15 workers take at the same rate?",Aptitude,easy
+99,"A bag contains 4 red balls and 6 blue balls. What is the probability of drawing two red balls without replacement?",Aptitude,medium
+100,"Find the missing term in the sequence: 3, 9, 27, 81, ?, 729.",Aptitude,easy
+101,"At what time between 4 and 5 o'clock will the hands of a clock be straight and opposite?",Aptitude,hard
+102,"Pointing to a photograph, Ravi says he is the only son of my grandfather's only son. How is the boy related to Ravi?",Aptitude,medium
+103,"If the price of sugar increases by 25%, by what percent must consumption decrease to keep expenditure the same?",Aptitude,medium
+104,"Two trains start from stations 300 km apart moving toward each other at 40 km/h and 60 km/h. When do they meet?",Aptitude,easy
+105,"How many 3-digit even numbers can be formed using digits 1, 2, 3, 4, 5 without repetition?",Aptitude,medium
+106,"The present ages of A and B are in the ratio 4:5. After 6 years the ratio becomes 5:6. Find A's age.",Aptitude,medium
+107,"What is the unit digit of 7 raised to the power 95?",Aptitude,hard
+108,"If today is Wednesday, what day of the week will it be after 100 days?",Aptitude,easy
+109,"In how many ways can a committee of 3 be chosen from 5 men and 4 women if at least one woman must be included?",Aptitude,hard
+110,"A mixture contains milk and water in the ratio 5:1. Adding 5 litres of water changes it to 5:2. How much milk is there?",Aptitude,medium
+111,"In a certain code language, if CAT is written as DBU, how is DOG written?",Aptitude,easy
+112,"What is the LCM and HCF of 12, 18, and 30?",Aptitude,easy
+113,"A card is drawn at random from a standard 52-card deck. What is the probability of getting a king or a heart?",Aptitude,medium
+114,"If a number is increased by 20% and then decreased by 20%, what is the net percentage change?",Aptitude,easy
+115,"Five friends sit in a row. A is to the left of B, C is to the right of B, and D is next to A. Who sits in the middle?",Aptitude,medium
+116,"How many zeros are at the end of 50 factorial (50!)?",Aptitude,hard
+117,"A jar has 30% alcohol solution and another has 60%. In what ratio should they be mixed to get 40%?",Aptitude,medium
+118,"Two numbers differ by 5 and their product is 84. What is the sum of the two numbers?",Aptitude,easy
+119,"What is the maximum number of elements in the intersection of a set of size 5 and a set of size 8?",Aptitude,easy
+120,"If a sequence doubles every step starting from 1, how many steps are needed to exceed 1000?",Aptitude,medium

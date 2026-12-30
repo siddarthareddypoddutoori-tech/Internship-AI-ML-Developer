@@ -1,0 +1,316 @@
+{
+  "model_name": "TF-IDF (word 1-2 grams) + Logistic Regression",
+  "dataset_size": 120,
+  "class_counts": {
+    "Python basics": 40,
+    "DSA": 40,
+    "Aptitude": 40
+  },
+  "train_size": 90,
+  "test_size": 30,
+  "test_size_ratio": 0.25,
+  "random_state": 42,
+  "topic_order": [
+    "Python basics",
+    "DSA",
+    "Aptitude"
+  ],
+  "test_accuracy": 0.7667,
+  "test_macro_f1": 0.7622,
+  "cv_5fold_mean": 0.8,
+  "cv_5fold_std": 0.0167,
+  "confusion_matrix": [
+    [
+      9,
+      0,
+      1
+    ],
+    [
+      5,
+      5,
+      0
+    ],
+    [
+      1,
+      0,
+      9
+    ]
+  ],
+  "classification_report": {
+    "Python basics": {
+      "precision": 0.6,
+      "recall": 0.9,
+      "f1-score": 0.72,
+      "support": 10.0
+    },
+    "DSA": {
+      "precision": 1.0,
+      "recall": 0.5,
+      "f1-score": 0.6666666666666666,
+      "support": 10.0
+    },
+    "Aptitude": {
+      "precision": 0.9,
+      "recall": 0.9,
+      "f1-score": 0.9,
+      "support": 10.0
+    },
+    "accuracy": 0.7666666666666667,
+    "macro avg": {
+      "precision": 0.8333333333333334,
+      "recall": 0.7666666666666666,
+      "f1-score": 0.7622222222222222,
+      "support": 30.0
+    },
+    "weighted avg": {
+      "precision": 0.8333333333333334,
+      "recall": 0.7666666666666667,
+      "f1-score": 0.7622222222222222,
+      "support": 30.0
+    }
+  },
+  "model_comparison": [
+    {
+      "model": "TF-IDF (word) + LogReg",
+      "test_accuracy": 0.7667,
+      "test_macro_f1": 0.7622,
+      "cv_mean": 0.8,
+      "cv_std": 0.0167,
+      "cv_scores": [
+        0.7917,
+        0.7917,
+        0.7917,
+        0.8333,
+        0.7917
+      ]
+    },
+    {
+      "model": "TF-IDF (word) + MultinomialNB",
+      "test_accuracy": 0.7667,
+      "test_macro_f1": 0.7622,
+      "cv_mean": 0.7917,
+      "cv_std": 0.0645,
+      "cv_scores": [
+        0.75,
+        0.75,
+        0.7917,
+        0.9167,
+        0.75
+      ]
+    },
+    {
+      "model": "TF-IDF (word+char) + LogReg",
+      "test_accuracy": 0.9333,
+      "test_macro_f1": 0.9327,
+      "cv_mean": 0.8417,
+      "cv_std": 0.0312,
+      "cv_scores": [
+        0.875,
+        0.8333,
+        0.875,
+        0.8333,
+        0.7917
+      ]
+    }
+  ],
+  "misclassified_count": 7,
+  "misclassified_examples": [
+    {
+      "id": 58,
+      "question": "How does Union-Find (Disjoint Set Union) with path compression work?",
+      "true_topic": "DSA",
+      "predicted_topic": "Python basics",
+      "probabilities": {
+        "Aptitude": 0.1983,
+        "DSA": 0.3291,
+        "Python basics": 0.4725
+      },
+      "top_predicted_terms": [
+        {
+          "term": "does",
+          "contribution": 0.2241
+        },
+        {
+          "term": "set",
+          "contribution": 0.1595
+        },
+        {
+          "term": "work",
+          "contribution": 0.0638
+        }
+      ]
+    },
+    {
+      "id": 119,
+      "question": "What is the maximum number of elements in the intersection of a set of size 5 and a set of size 8?",
+      "true_topic": "Aptitude",
+      "predicted_topic": "Python basics",
+      "probabilities": {
+        "Aptitude": 0.3232,
+        "DSA": 0.3246,
+        "Python basics": 0.3522
+      },
+      "top_predicted_terms": [
+        {
+          "term": "set",
+          "contribution": 0.1684
+        },
+        {
+          "term": "elements",
+          "contribution": 0.0953
+        }
+      ]
+    },
+    {
+      "id": 66,
+      "question": "How do I compute the next greater element for every item using a monotonic stack?",
+      "true_topic": "DSA",
+      "predicted_topic": "Python basics",
+      "probabilities": {
+        "Aptitude": 0.2871,
+        "DSA": 0.3478,
+        "Python basics": 0.3651
+      },
+      "top_predicted_terms": [
+        {
+          "term": "using",
+          "contribution": 0.1687
+        },
+        {
+          "term": "element",
+          "contribution": 0.0144
+        }
+      ]
+    },
+    {
+      "id": 54,
+      "question": "How does merge sort guarantee O(n log n) time in all cases and why does it need O(n) space?",
+      "true_topic": "DSA",
+      "predicted_topic": "Python basics",
+      "probabilities": {
+        "Aptitude": 0.1664,
+        "DSA": 0.3685,
+        "Python basics": 0.4651
+      },
+      "top_predicted_terms": [
+        {
+          "term": "does",
+          "contribution": 0.2382
+        },
+        {
+          "term": "sort",
+          "contribution": 0.1755
+        },
+        {
+          "term": "merge",
+          "contribution": 0.1336
+        },
+        {
+          "term": "time",
+          "contribution": 0.0138
+        }
+      ]
+    },
+    {
+      "id": 49,
+      "question": "Why do we use a stack to check for balanced parentheses?",
+      "true_topic": "DSA",
+      "predicted_topic": "Python basics",
+      "probabilities": {
+        "Aptitude": 0.2374,
+        "DSA": 0.2116,
+        "Python basics": 0.551
+      },
+      "top_predicted_terms": [
+        {
+          "term": "use",
+          "contribution": 0.3625
+        },
+        {
+          "term": "check",
+          "contribution": 0.2747
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "question": "Why do I get a KeyError when accessing a dictionary key that is missing?",
+      "true_topic": "Python basics",
+      "predicted_topic": "Aptitude",
+      "probabilities": {
+        "Aptitude": 0.4393,
+        "DSA": 0.2795,
+        "Python basics": 0.2811
+      },
+      "top_predicted_terms": [
+        {
+          "term": "missing",
+          "contribution": 0.2185
+        }
+      ]
+    },
+    {
+      "id": 79,
+      "question": "How many comparisons does bubble sort perform in the worst case for n elements?",
+      "true_topic": "DSA",
+      "predicted_topic": "Python basics",
+      "probabilities": {
+        "Aptitude": 0.2199,
+        "DSA": 0.3745,
+        "Python basics": 0.4056
+      },
+      "top_predicted_terms": [
+        {
+          "term": "sort",
+          "contribution": 0.1799
+        },
+        {
+          "term": "does",
+          "contribution": 0.1442
+        },
+        {
+          "term": "elements",
+          "contribution": 0.0984
+        }
+      ]
+    }
+  ],
+  "top_keywords": {
+    "Python basics": [
+      "python",
+      "function",
+      "list",
+      "does",
+      "inside",
+      "input",
+      "use",
+      "line",
+      "sort",
+      "duplicate"
+    ],
+    "DSA": [
+      "tree",
+      "graph",
+      "array",
+      "algorithm",
+      "binary",
+      "hash",
+      "linked",
+      "linked list",
+      "difference",
+      "search"
+    ],
+    "Aptitude": [
+      "ratio",
+      "30",
+      "days",
+      "12",
+      "20",
+      "10",
+      "digit",
+      "40",
+      "numbers",
+      "long"
+    ]
+  }
+}
