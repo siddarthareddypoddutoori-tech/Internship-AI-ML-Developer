@@ -16,15 +16,8 @@ services:
 
   - type: web
     name: doubt-router-frontend
-    runtime: python
+    runtime: static
     rootDir: frontend
-    plan: free
-    buildCommand: pip install --upgrade pip && pip install -r requirements.txt
-    startCommand: streamlit run app.py --server.port $PORT --server.address 0.0.0.0 --server.headless true
-    healthCheckPath: /_stcore/health
+    buildCommand: ""
+    staticPublishPath: dist
     autoDeploy: true
-    envVars:
-      - key: PYTHON_VERSION
-        value: 3.11.11
-      - key: BACKEND_URL
-        value: https://doubt-router-backend.onrender.com

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Doubt Router — Student Question Classifier</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <div class="header-top">
+        <span class="eyebrow">A4 · AI/ML Developer · TF-IDF + Logistic Regression</span>
+        <button id="apiPill" class="api-pill" type="button" title="Configure backend API URL">
+          <span id="statusDot" class="status-dot"></span>
+          <span id="statusText">Checking API…</span>
+        </button>
+      </div>
+      <h1 class="title">Doubt Router</h1>
+      <p class="subtitle">
+        Classify a student's question into <strong>Python basics</strong>,
+        <strong>DSA</strong>, or <strong>Aptitude</strong> with confidence scores and keyword attribution.
+      </p>
+
+      <div id="apiConfigBar" class="api-config hidden">
+        <label for="backendUrlInput">Backend API URL</label>
+        <div class="api-config-row">
+          <input id="backendUrlInput" type="url" placeholder="https://doubt-router-backend.onrender.com" />
+          <button id="saveBackendUrlBtn" class="btn btn-primary" type="button">Connect</button>
+          <button id="resetBackendUrlBtn" class="btn btn-ghost" type="button">Reset</button>
+        </div>
+        <p class="hint">Also supports <code>?backend=https://your-backend.onrender.com</code> in the page URL.</p>
+      </div>
+    </header>
+
+    <div id="offlineBanner" class="banner banner-error hidden"></div>
+
+    <nav class="tabs" role="tablist" aria-label="Views">
+      <button class="tab active" data-tab="router" role="tab" aria-selected="true" type="button">Route a Doubt</button>
+      <button class="tab" data-tab="eval" role="tab" aria-selected="false" type="button">Model Evaluation</button>
+      <button class="tab" data-tab="batch" role="tab" aria-selected="false" type="button">Batch Routing</button>
+      <button class="tab" data-tab="api" role="tab" aria-selected="false" type="button">API Reference</button>
+    </nav>
+
+    <!-- Tab 1: Route a Doubt -->
+    <section id="tab-router" class="tab-panel active" role="tabpanel">
+      <div class="section-label">Quick examples</div>
+      <div id="examplesGrid" class="examples-grid"></div>
+
+      <div class="input-block">
+        <label for="questionInput" class="input-label">Enter a student's question</label>
+        <textarea
+          id="questionInput"
+          rows="4"
+          placeholder="e.g. How do I reverse a linked list iteratively in O(1) space?"
+        ></textarea>
+        <div class="action-row">
+          <button id="routeBtn" class="btn btn-primary" type="button">Route Doubt</button>
+          <span id="datasetCaption" class="caption">Powered by FastAPI + scikit-learn</span>
+        </div>
+      </div>
+
+      <div id="predictionArea"></div>
+    </section>
+
+    <!-- Tab 2: Model Evaluation -->
+    <section id="tab-eval" class="tab-panel" role="tabpanel">
+      <div id="kpiGrid" class="kpi-grid"></div>
+
+      <div class="plots-grid">
+        <div class="card plot-card">
+          <h3>Confusion Matrix</h3>
+          <img id="cmImage" alt="Confusion Matrix" class="plot-img" />
+        </div>
+        <div class="card plot-card">
+          <h3>Model Comparison</h3>
+          <img id="compImage" alt="Model Comparison" class="plot-img" />
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Comparison Table</h3>
+        <div class="table-wrap">
+          <table id="compTable">
+            <thead>
+              <tr>
+                <th>Model</th>
+                <th>Test Accuracy</th>
+                <th>Macro F1</th>
+                <th>5-Fold CV Mean</th>
+                <th>CV Std</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 id="errorsHeading">Misclassified Held-Out Examples</h3>
+        <div id="errorsList"></div>
+        <p class="caveat">
+          Honest caveat: with only 30 held-out test samples (10 per topic), each error changes
+          accuracy by 3.3 percentage points. The 5-fold CV score gives a lower-variance estimate.
+        </p>
+      </div>
+    </section>
+
+    <!-- Tab 3: Batch Routing -->
+    <section id="tab-batch" class="tab-panel" role="tabpanel">
+      <div class="card">
+        <p class="muted">Paste multiple questions (one per line) or upload a CSV with a <code>question</code> column.</p>
+        <textarea
+          id="batchInput"
+          rows="5"
+          placeholder="How do I catch a ValueError in Python?&#10;What is the time complexity of merge sort?&#10;Find the compound interest on Rs 5000 at 10% for 2 years."
+        ></textarea>
+        <div class="batch-controls">
+          <label class="file-label">
+            <input id="batchFile" type="file" accept=".csv,text/csv" />
+            <span id="batchFileName">Upload CSV (optional)</span>
+          </label>
+          <button id="batchBtn" class="btn btn-primary" type="button">Route Batch</button>
+          <button id="downloadCsvBtn" class="btn btn-ghost hidden" type="button">Download CSV</button>
+        </div>
+        <div id="batchError" class="banner banner-error hidden"></div>
+        <div id="batchResultsWrap" class="table-wrap hidden">
+          <table id="batchTable">
+            <thead>
+              <tr>
+                <th>Question</th>
+                <th>Predicted Topic</th>
+                <th>Confidence</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 4: API Reference -->
+    <section id="tab-api" class="tab-panel" role="tabpanel">
+      <div class="card">
+        <h3>REST API</h3>
+        <p class="muted">Call the FastAPI backend over HTTP:</p>
+        <pre id="curlSnippet" class="code-block"></pre>
+        <h3>Python Deliverable Function</h3>
+        <p class="muted">Use <code>route(question) -&gt; topic</code> directly inside <code>backend/</code>:</p>
+        <pre class="code-block">from src.router import route, route_with_details
+
+topic = route("How does binary search achieve O(log n) time?")
+print(topic)  # -> "DSA"
+
+details = route_with_details("Why does 0.1 + 0.2 not equal 0.3 in Python?")
+print(details["topic"], details["confidence"], details["probabilities"])</pre>
+        <p class="muted">
+          Interactive OpenAPI docs:
+          <a id="docsLink" href="#" target="_blank" rel="noopener noreferrer">Open /docs</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

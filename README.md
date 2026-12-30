@@ -35,11 +35,16 @@ A full-stack **doubt router** with cleanly separated **`backend/`** (FastAPI + s
 │   ├── .python-version               # 3.11.11 for Render builds
 │   └── requirements.txt              # Backend-only dependencies
 │
-├── frontend/                         # Lightweight Streamlit UI calling the backend API
+├── frontend/                         # Frontend apps calling the backend REST API
+│   ├── dist/                         # Static web app for Render Static Site (zero cold-start)
+│   │   ├── index.html
+│   │   ├── styles.css
+│   │   ├── app.js
+│   │   └── config.js                 # Default backend API URL (also editable in the UI)
 │   ├── .streamlit/
 │   │   └── config.toml               # Headless server & theme configuration
 │   ├── .python-version               # 3.11.11 for Render builds
-│   ├── app.py                        # One-page UI (single, batch CSV, evaluation, API)
+│   ├── app.py                        # One-page Streamlit demo (single, batch, eval, API)
 │   └── requirements.txt              # Frontend-only dependencies (streamlit, requests, pandas)
 │
 ├── render.yaml                       # Multi-service Render Blueprint (backend + frontend)
@@ -169,11 +174,11 @@ This repo includes a two-service Blueprint at [`render.yaml`](render.yaml):
      - Build: `pip install --upgrade pip && pip install -r requirements.txt && python -m src.train`
      - Start: `uvicorn app.main:app --host 0.0.0.0 --port $PORT`
      - Health check: `/health`
-   - **`doubt-router-frontend`** (`rootDir: frontend`)
-     - Build: `pip install --upgrade pip && pip install -r requirements.txt`
-     - Start: `streamlit run app.py --server.port $PORT --server.address 0.0.0.0 --server.headless true`
-     - Health check: `/_stcore/health`
-     - Env var: `BACKEND_URL` → set to your deployed backend URL (e.g. `https://doubt-router-backend.onrender.com`; if Render assigns a different slug, update `BACKEND_URL` in the frontend service's **Environment** tab).
+   - **`doubt-router-frontend`** (`type: web`, `runtime: static`, `rootDir: frontend`, `staticPublishPath: dist`)
+     - Build Command: *(empty — `frontend/dist/` is already built and committed; existing `pip install ...` also passes)*
+     - Publish Directory: `dist`
+     - Default backend URL is configured in [`frontend/dist/config.js`](frontend/dist/config.js) (`https://doubt-router-backend.onrender.com`), and can also be switched live from the **API status pill** in the header or via `?backend=https://<your-backend>.onrender.com`.
+     - *(If you prefer deploying the Streamlit demo [`frontend/app.py`](frontend/app.py) instead, create a **Python 3 Web Service** with `streamlit run app.py --server.port $PORT --server.address 0.0.0.0 --server.headless true`.)*
 
 ---
 
